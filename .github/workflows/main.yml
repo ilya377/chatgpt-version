@@ -12,8 +12,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.2.1
+      - run: unzip -o crosshair-hp.zip
       - run: gradle build
+        working-directory: crosshair-hp
+      - run: unzip -l crosshair-hp/build/libs/*.jar | grep fabric.mod.json
       - uses: actions/upload-artifact@v4
         with:
           name: crosshair-hp-jar
-          path: build/libs/*.jar
+          path: crosshair-hp/build/libs/*.jar
